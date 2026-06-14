@@ -20,6 +20,11 @@ This repo stores only **custom** rules and skills — not Cursor built-in assets
 ### Current layout
 
 ```
+.cursor/
+  rules/
+    public-repo-safety.mdc
+  skills/
+    sync-remote-rules-skills/    # pull/install symlinks across machines
 flutter/
   global/
     rules/
@@ -88,6 +93,29 @@ flutter/
 
 3. Follow the [Cursor skill format](https://cursor.com/docs): frontmatter with `name` and `description`, then clear step-by-step instructions.
 4. Name skills by **what they do**, not by file type (e.g. `flutter-screen-and-widget-creation`, not `screen-skill`).
+
+## Sync across machines
+
+Rules and skills live in GitHub; each machine clones the repo and symlinks into Cursor paths.
+
+**First time (new laptop):**
+
+```bash
+git clone https://github.com/YOUR_ORG/llm-rules-skills.git /path/to/llm-rules-skills
+REPO="/path/to/llm-rules-skills" TECH=flutter \
+  PROJECT="/path/to/frontline-frontend" PROJECT_NAME=frontline-frontend \
+  "$REPO/.cursor/skills/sync-remote-rules-skills/scripts/install-links.sh"
+```
+
+**Pull updates from GitHub:**
+
+```bash
+REPO="/path/to/llm-rules-skills" TECH=flutter \
+  PROJECT="/path/to/frontline-frontend" PROJECT_NAME=frontline-frontend \
+  "$REPO/.cursor/skills/sync-remote-rules-skills/scripts/pull-and-sync.sh"
+```
+
+See [.cursor/skills/sync-remote-rules-skills/SKILL.md](.cursor/skills/sync-remote-rules-skills/SKILL.md) for full workflow (push, verify, troubleshooting).
 
 ## Install locally
 

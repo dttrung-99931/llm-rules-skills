@@ -1,0 +1,49 @@
+---
+description: Keep this public rules/skills repo free of secrets and personal paths
+alwaysApply: true
+---
+
+# Public repo safety
+
+This repository is published on **public GitHub**. Every rule, skill, template, and doc must be safe to share.
+
+## Never commit credentials or secrets
+
+Do not add real or example values that look like live secrets:
+
+- API keys, tokens, passwords, private keys, certificates
+- `.env` contents or files that hold secrets
+- OAuth client secrets, database connection strings with real hosts/passwords
+- Personal access tokens, webhook URLs with embedded secrets
+
+Use placeholders instead: `YOUR_API_KEY`, `<token>`, `https://api.example.com`.
+
+If a skill needs env vars, name the variable only — never paste a value.
+
+## Never use personal or machine-specific paths
+
+Do not hardcode paths tied to one developer or machine:
+
+```bash
+# BAD
+/Users/your-username/projects/my-app
+/Users/jane.doe/dev/company-frontend
+C:\Users\john\code\api
+
+# GOOD
+/path/to/llm-rules-skills
+/path/to/your-project
+$REPO
+$PROJECT
+~/projects/my-app
+```
+
+Same rule for skills and rules: describe layout relative to the target repo (e.g. `lib/features/`, `.cursor/skills/`), not an absolute path on someone's laptop.
+
+## Before adding or editing content
+
+1. Search for `/Users/`, `C:\Users\`, real hostnames, emails, and token-like strings.
+2. Replace absolute paths with generic placeholders.
+3. Keep install/setup examples copy-pasteable with `$REPO` / `$PROJECT` variables, as in README.
+
+When importing from a private machine, sanitize paths and secrets before committing.
