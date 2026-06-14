@@ -1,0 +1,53 @@
+---
+description: 
+alwaysApply: true
+---
+
+- When creating new widgets, prefer to reuse /shared widgets if possible
+- Extract long widget into child widgets and put inside screen's widget folder
+- Only do what asked, don't do unrelated things
+- Follow existing structure, layer, file naming. Can refer to model_inventory feature
+- using freezed for json serialization
+- Don't put logic inside widgets, logic should be in bloc, entity
+- Computed data getters from entity should put in entity extension like bellow:
+
+```
+extension ActivityStatusEx on ActivityStatus {
+  String getTitle(BuildContext context) {
+    switch (this) {
+      case ActivityStatus.open:
+        return context.l10n!.open;
+      case ActivityStatus.cancelled:
+        return context.l10n!.cancelled;
+      case ActivityStatus.bypassed:
+        return context.l10n!.bypassed;
+      case ActivityStatus.done:
+        return context.l10n!.completed;
+      case ActivityStatus.inProgress:
+        return context.l10n!.inprogress;
+      case ActivityStatus.pendingApproval:
+        return context.l10n!.pendingApproval;
+      case ActivityStatus.sent:
+        return context.l10n!.sent;
+      case ActivityStatus.noShow:
+        return context.l10n!.noShow;
+    }
+  }
+
+  bool get isOverdue {
+    final scheduleDate = appointmentDate;
+    if (scheduleDate == null || isCompleted || isCancelled) return false;
+    return DateTime.now().isAfter(scheduleDate);
+  }
+}
+```
+
+- Ask me to clarify if requirements not clear. Don't guess
+- When use AppImage svg, no need to add specified size. Size in svg is enough
+- Always localize strings in app_en.arb then use context.foreL10n.string_key to get the string
+- Don't abbreviate if the name is not too long. Ex: 'TestDriveEntity testDrive' instead 'TestDrive td'
+- Comment when needed and clear, brief, meaningful
+- For screen / dialog pop result. Should define XXXScreenResult in the screen file to clarify the returned result type
+- Follow current DI of the project. Do not initilize dependency directly. Show get  via DI
+- Should create sub-folder to group related files. Eg: notificaiton module, we have loclal noti service, remote noti service. Then in notificaiton/services feature should have sub-folder like /remote-notification/remote_notificaiton_service.dart + remote_notificaiton_servicve_impl.dart
+- Example we have DiscountBloc { discount list uique by name } , DisocuntEntity { isApplied, name, value }. Instad of create DiscountEvent.discountIsAppliedChanged(name, isApplied), DiscountEvent.discountValueChagned(name, value). We prefer create only one event used for both case: DiscountEvent.discountChanged(DiscountEntity discount). This philosophy can apply to other relaeteds things rather than only for bloc.
