@@ -5,18 +5,18 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 REPO="${REPO:-}"
-TECH="${TECH:-flutter}"
+DOMAIN="${DOMAIN:-flutter}"
 PROJECT="${PROJECT:-}"
 PROJECT_NAME="${PROJECT_NAME:-}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -r|--repo) REPO="$2"; shift 2 ;;
-    -t|--tech) TECH="$2"; shift 2 ;;
+    -d|--domain) DOMAIN="$2"; shift 2 ;;
     -p|--project) PROJECT="$2"; shift 2 ;;
     -n|--project-name) PROJECT_NAME="$2"; shift 2 ;;
     -h|--help)
-      echo "Usage: pull-and-sync.sh [-r REPO] [-t TECH] [-p PROJECT] [-n PROJECT_NAME]"
+      echo "Usage: pull-and-sync.sh [-r REPO] [-d DOMAIN] [-p PROJECT] [-n PROJECT_NAME]"
       echo "Pulls git updates in REPO, then runs install-links.sh."
       exit 0
       ;;
@@ -35,7 +35,7 @@ echo "Pulling updates in $REPO ..."
 git -C "$REPO" pull --ff-only
 
 echo "Refreshing symlinks ..."
-export REPO TECH PROJECT PROJECT_NAME
+export REPO DOMAIN PROJECT PROJECT_NAME
 "$SCRIPT_DIR/install-links.sh"
 
 echo "Sync complete."

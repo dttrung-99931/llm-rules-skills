@@ -10,13 +10,13 @@ Creates symlinks from the llm-rules-skills repo into ~/.cursor and optional proj
 
 Environment variables (or flags):
   REPO           Path to llm-rules-skills clone (required)
-  TECH           Technology folder, e.g. flutter (default: flutter)
+  DOMAIN         Domain folder under REPO, e.g. flutter (default: flutter)
   PROJECT        Local project repo path (optional)
-  PROJECT_NAME   Project key under TECH/projects/ (required when PROJECT is set)
+  PROJECT_NAME   Project key under DOMAIN/projects/ (required when PROJECT is set)
 
 Options:
   -r, --repo REPO
-  -t, --tech TECH
+  -d, --domain DOMAIN
   -p, --project PROJECT
   -n, --project-name NAME
   -h, --help
@@ -24,14 +24,14 @@ EOF
 }
 
 REPO="${REPO:-}"
-TECH="${TECH:-flutter}"
+DOMAIN="${DOMAIN:-flutter}"
 PROJECT="${PROJECT:-}"
 PROJECT_NAME="${PROJECT_NAME:-}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -r|--repo) REPO="$2"; shift 2 ;;
-    -t|--tech) TECH="$2"; shift 2 ;;
+    -d|--domain) DOMAIN="$2"; shift 2 ;;
     -p|--project) PROJECT="$2"; shift 2 ;;
     -n|--project-name) PROJECT_NAME="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
@@ -76,10 +76,10 @@ echo "Installing links from REPO=$REPO"
 
 mkdir -p "$HOME/.cursor/rules" "$HOME/.cursor/skills"
 
-# Global rules: <tech>/global/rules/*.mdc -> ~/.cursor/rules/
-global_rules_dir="$REPO/$TECH/global/rules"
+# Global rules: <domain>/global/rules/*.mdc -> ~/.cursor/rules/
+global_rules_dir="$REPO/$DOMAIN/global/rules"
 if [[ -d "$global_rules_dir" ]]; then
-  echo "Global rules ($TECH):"
+  echo "Global rules ($DOMAIN):"
   shopt -s nullglob
   for rule in "$global_rules_dir"/*.mdc; do
     link_file "$rule" "$HOME/.cursor/rules/$(basename "$rule")"
@@ -89,10 +89,10 @@ else
   echo "  skip: no $global_rules_dir"
 fi
 
-# Global skills: <tech>/global/skills/*/ -> ~/.cursor/skills/
-global_skills_dir="$REPO/$TECH/global/skills"
+# Global skills: <domain>/global/skills/*/ -> ~/.cursor/skills/
+global_skills_dir="$REPO/$DOMAIN/global/skills"
 if [[ -d "$global_skills_dir" ]]; then
-  echo "Global skills ($TECH):"
+  echo "Global skills ($DOMAIN):"
   for skill in "$global_skills_dir"/*/; do
     [[ -d "$skill" ]] || continue
     link_dir "$skill" "$HOME/.cursor/skills/$(basename "$skill")"
@@ -113,7 +113,7 @@ fi
 
 # Project rules & skills (optional)
 if [[ -n "$PROJECT" ]]; then
-  project_base="$REPO/$TECH/projects/$PROJECT_NAME"
+  project_base="$REPO/$DOMAIN/projects/$PROJECT_NAME"
   if [[ ! -d "$project_base" ]]; then
     echo "Error: project path not found: $project_base" >&2
     exit 1
