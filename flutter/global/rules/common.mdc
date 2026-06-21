@@ -1,5 +1,5 @@
 ---
-description: 
+description:
 alwaysApply: true
 ---
 
@@ -48,6 +48,7 @@ extension ActivityStatusEx on ActivityStatus {
 - Don't abbreviate if the name is not too long. Ex: 'TestDriveEntity testDrive' instead 'TestDrive td'
 - Comment when needed and clear, brief, meaningful
 - For screen / dialog pop result. Should define XXXScreenResult in the screen file to clarify the returned result type
-- Follow current DI of the project. Do not initilize dependency directly. Show get  via DI
+- Follow current DI of the project. Do not initilize dependency directly. Show get via DI
 - Should create sub-folder to group related files. Eg: notificaiton module, we have loclal noti service, remote noti service. Then in notificaiton/services feature should have sub-folder like /remote-notification/remote_notificaiton_service.dart + remote_notificaiton_servicve_impl.dart
 - Example we have DiscountBloc { discount list uique by name } , DisocuntEntity { isApplied, name, value }. Instad of create DiscountEvent.discountIsAppliedChanged(name, isApplied), DiscountEvent.discountValueChagned(name, value). We prefer create only one event used for both case: DiscountEvent.discountChanged(DiscountEntity discount). This philosophy can apply to other relaeteds things rather than only for bloc.
+- For questions. Answer brief, overview answers. If needed, I will ask more detailed
